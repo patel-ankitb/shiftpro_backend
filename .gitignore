@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+.env
+.expo/
+/station-app/.expo/
+.env.production
+.env.production.example
+slnx.sqlite
+VSWorkspaceState.json
+.vs

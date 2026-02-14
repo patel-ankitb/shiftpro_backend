@@ -1,0 +1,326 @@
+Scope Document: ShiftPro -  Workforce Scheduling Software (AU Version) Saas Base
+Project Name: Workforce Scheduler AU
+Client: [Australian Business Name]
+Prepared by: [Your Company Name]
+Date: [Insert Date]
+1. Overview
+Objective:
+To develop a cloud-based employee scheduling and shift management software tailored for the Australian market. The system will offer comprehensive features similar to FindMyShift with compliance to Australian Fair Work and Privacy regulations.
+2. Target Users
+Small to Medium Enterprises (SMEs)
+Retail Chains
+Hospitality Businesses
+Healthcare Providers
+Aged & Childcare Services
+Logistics & Warehousing
+3. Core Features
+A. Employee Scheduling
+Drag-and-drop calendar-based UI
+Recurring shifts and templates
+Conflict detection and resolution
+Copy/paste scheduling
+Publish/unpublish control (including per-cell)
+Keyboard shortcuts for power users
+B. Time & Attendance
+Web-based clock-in/out (mobile/web/kiosk)
+Time clock-to-timesheet automation
+Location-based GPS tagging
+Audit trail for all time entries
+Real-time sync and historical logs
+
+C. Payroll & Reporting
+Payroll-ready timesheets export (MYOB,Xero)
+Award interpretation engine for compliance
+Reports on costs, labour forecasting, exceptions, overtime
+Rate support: hourly, daily, salaried, overtime
+D. Communication & Notifications
+Automated email/SMS/app push notifications
+Reminders for shifts, approvals, notices
+In-app messaging & comments via noticeboard
+E. Employee Self-Service
+Staff view/edit personal details
+Submit availability and leave requests
+Request/approve shift swaps
+Access personal rosters anytime
+F. Admin & Management Tools
+Roles: Admin, Manager, Time-off Manager, Staff
+Permissions for scheduling, time-off, approvals
+Multi-location/site support
+Centralized or delegated schedule control
+G. Mobile Apps (iOS & Android)
+Schedule view and shift updates
+Clock-in/out via mobile with GPS
+Push notifications and alerts
+Submit leave and availability on mobile
+H. Templates & Automation
+Save and reuse weekly/monthly rosters
+Automatically copy/paste previous schedules
+Use shift rules: break length, min/max hours
+Forecast labour needs based on history
+I. Security & Infrastructure
+Two-factor authentication (2FA)
+Data encrypted at rest and in transit
+Activity log of all changes
+Hosted in Australian data centres (AWS or Azure)
+J. Integration & API
+Integrate with accounting software (Xero, MYOB, etc.)
+Google Calendar / Outlook calendar sync
+REST API for custom integrations
+CSV export/import support
+
+4. Optional Add-ons / Premium Modules
+Advanced KPI Dashboard
+Geo-fencing for clock-ins
+Biometric time clock hardware integration
+Award Engine Pro for complex compliance
+
+5. Compliance Considerations (Australia)
+Fair Work Act & NES Compliance
+Privacy Act 1988 & Australian Privacy Principles
+WHS safety scheduling (no overwork/fatigue)
+
+6. Technical Requirements
+Frontend: ReactJS or Angular
+Backend: Node.js or Django
+Mobile: Flutter or React Native
+Hosting: AWS (Sydney) or Azure (Australia East)
+Database: PostgreSQL or MongoDB
+Notifications: Firebase, Twilio
+Emails: Amazon SES / SendGrid
+Storage: AWS S3
+
+7. User Roles
+Admin: Full access to all tools and configuration
+Manager: Team/location management access
+Time-off Manager: Approve and review leave/availability
+Employee: View personal shifts, submit requests
+8. Support & Help Center
+Help Center with Knowledge Base
+Step-by-step tutorials and videos
+Live chat support for paid tiers
+Tiered email support (priority-based)
+FAQ & Setup walkthroughs
+10. Deliverables
+Fully functional web application
+Native iOS and Android mobile apps
+API documentation for integrations
+Admin and Manager control panel
+Employee mobile dashboard
+Customer support & help center tools
+Deployment and maintenance plan
+
+
+
+
+
+🕒 Typical Shift Timing Structures
+Full-Day Shifts
+
+
+Duration: 7.6 to 9 hours (including unpaid meal break)
+
+
+Common Timing: 8:00 AM – 5:00 PM or 9:00 AM – 6:00 PM
+
+
+Breaks: 1 unpaid meal break (30–60 mins) + 1-2 paid rest breaks (10–15 mins)
+
+
+For: Full-time staff (38 hours/week)
+
+
+Half-Day Shifts
+
+
+Duration: 3 to 5 hours
+
+
+Common Timing:
+
+
+Morning: 8:00 AM – 1:00 PM
+
+
+Afternoon: 1:00 PM – 6:00 PM
+
+
+For: Part-time or casual staff
+
+
+Split Half-Day Across Departments
+
+
+Example:
+
+
+Department A: 8:00 AM – 12:00 PM
+
+
+Department B: 1:00 PM – 5:00 PM
+
+
+Often used for staff who are multi-skilled (e.g., grocery + deli)
+
+
+May require different supervisory approvals
+
+
+Casual Shifts
+
+
+Duration: Minimum 3 hours (as per Award)
+
+
+Flexibility: Rostered based on demand, can vary weekly
+
+
+Loading: Extra casual loading of 25% on top of base rate
+
+
+For: Seasonal staff, students, backup roles
+
+
+Hourly Staff
+
+
+Scheduled for specific hours (e.g., 4-hour cleaning shift)
+
+
+Common for late night fills, stockers, or security
+
+
+Must meet minimum hours per shift per Fair Work Act (usually 3 hrs)
+
+
+Monthly Fixed Hours
+
+
+Common for full-time staff: 152 hours/month
+
+
+Flexible rostering across the month to meet this quota
+
+
+Must still follow weekly rest period and daily maximum rules
+
+
+
+📋 Key Rules to Follow (General Retail Industry Award 2020)
+Minimum Engagement:
+
+
+Casual/Part-Time: At least 3 hours per shift
+
+
+Full-Time: 38 hours/week averaged over 4 weeks
+
+
+Maximum Hours Per Day:
+
+
+9 hours per day (can be extended to 11 by agreement)
+
+
+At least 12 hours between shifts
+
+
+Rostered Days Off:
+
+
+Full-timers: Usually entitled to 1–2 rostered days off per week
+
+
+Meal & Rest Breaks:
+
+
+5 hours shift: 1 unpaid meal break (min 30 mins)
+
+
+
+Paid rest breaks depend on shift length (e.g., one 10-minute break for 4–7 hours, two for 7+)
+
+
+Penalty Rates:
+
+
+Higher rates for:
+
+
+Weekends (Saturday/Sunday)
+
+
+Public Holidays
+
+
+Overtime hours
+
+
+Sunday: 200% for casuals; ~150-200% for others
+
+
+Public holidays: 250%
+
+
+Shift Span Rules:
+
+
+Ordinary hours must fall between:
+
+
+7 AM to 9 PM Monday–Friday
+
+
+7 AM to 6 PM Saturday
+
+
+9 AM to 6 PM Sunday (extended in some locations)
+
+
+Overtime Eligibility:
+
+
+Work beyond ordinary hours/day or >38 hours/week
+
+
+Time-and-a-half or double time applies
+
+
+
+📊 Sample Shift Structures (Example Weekly Roster)
+Staff Type
+Mon
+Tue
+Wed
+Thu
+Fri
+Sat
+Sun
+Full-time
+9–5
+9–5
+Off
+1–9
+9–5
+8–4
+Off
+Part-time
+1–6
+Off
+8–12 (D1), 1–5 (D2)
+Off
+2–6
+Off
+10–2
+Casual (Student)
+Off
+5–9
+Off
+5–9
+
+
+
+
+
+
+
+

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShiftPro Station API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 3px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        button { padding: 10px 15px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        input, select { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 3px; }
+        textarea { width: 100%; height: 200px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>ShiftPro Station API Test Interface</h1>
+    
+    <div class="section">
+        <h2>Configuration</h2>
+        <label>API Base URL: <input type="text" id="apiUrl" value="http://localhost:5000" /></label><br>
+        <label>Workplace ID: <input type="number" id="workplaceId" value="93" /></label><br>
+        <label>Employee ID: <input type="number" id="employeeId" value="1" /></label>
+    </div>
+
+    <div class="section">
+        <h2>1. Admin Authentication Test</h2>
+        <label>Username: <input type="text" id="adminUsername" value="deftech" /></label><br>
+        <label>Password: <input type="password" id="adminPassword" value="deftech" /></label><br>
+        <button onclick="testAdminLogin()">Test Admin Login</button>
+        <div id="adminResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. Employee PIN Authentication Test</h2>
+        <label>PIN: <input type="text" id="employeePin" value="1234" maxlength="4" /></label><br>
+        <button onclick="testPinAuth()">Test PIN Authentication</button>
+        <div id="pinResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. Employee Setup - Set PIN</h2>
+        <label>New PIN: <input type="text" id="newPin" value="1234" maxlength="4" /></label><br>
+        <button onclick="setupPin()">Setup PIN</button>
+        <div id="setupPinResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>4. Time Entry Operations</h2>
+        <button onclick="clockIn()">Clock In</button>
+        <button onclick="startBreak()">Start Break</button>
+        <button onclick="endBreak()">End Break</button>
+        <button onclick="clockOut()">Clock Out</button>
+        <button onclick="getCurrentEntry()">Get Current Entry</button>
+        <div id="timeEntryResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>5. Get Workplace Employees</h2>
+        <button onclick="getEmployees()">Get Employees</button>
+        <div id="employeesResult"></div>
+    </div>
+
+    <div class="section">
+        <h2>Response Log</h2>
+        <textarea id="responseLog" readonly></textarea>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <script>
+        function log(message) {
+            const logArea = document.getElementById('responseLog');
+            const timestamp = new Date().toLocaleTimeString();
+            logArea.value += `[${timestamp}] ${message}\n`;
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="test-result ${type}">${message}</div>`;
+        }
+
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const apiUrl = document.getElementById('apiUrl').value;
+            const options = {
+                method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+            
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+
+            try {
+                log(`${method} ${endpoint}`);
+                if (body) log(`Request body: ${JSON.stringify(body, null, 2)}`);
+                
+                const response = await fetch(`${apiUrl}${endpoint}`, options);
+                const data = await response.json();
+                
+                log(`Response (${response.status}): ${JSON.stringify(data, null, 2)}`);
+                
+                return { success: response.ok, data, status: response.status };
+            } catch (error) {
+                log(`Error: ${error.message}`);
+                return { success: false, error: error.message };
+            }
+        }
+
+        async function testAdminLogin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            const result = await apiCall('/api/auth/login', 'POST', { username, password });
+            
+            if (result.success) {
+                showResult('adminResult', 'Admin login successful!', 'success');
+            } else {
+                showResult('adminResult', `Admin login failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function testPinAuth() {
+            const workplaceId = parseInt(document.getElementById('workplaceId').value);
+            const pin = document.getElementById('employeePin').value;
+
+            const result = await apiCall('/api/station/auth/pin', 'POST', { workplaceId, pin });
+            
+            if (result.success) {
+                showResult('pinResult', `PIN authentication successful! Employee: ${result.data.firstName} ${result.data.lastName}`, 'success');
+                document.getElementById('employeeId').value = result.data.id;
+            } else {
+                showResult('pinResult', `PIN authentication failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function setupPin() {
+            const employeeId = document.getElementById('employeeId').value;
+            const pin = document.getElementById('newPin').value;
+
+            const result = await apiCall(`/api/employees/${employeeId}/pin`, 'PATCH', { clockInPin: pin });
+            
+            if (result.success) {
+                showResult('setupPinResult', 'PIN setup successful!', 'success');
+            } else {
+                showResult('setupPinResult', `PIN setup failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function clockIn() {
+            const employeeId = parseInt(document.getElementById('employeeId').value);
+
+            const result = await apiCall('/api/station/clock-in', 'POST', { 
+                employeeId, 
+                clockInMethod: 'pin' 
+            });
+            
+            if (result.success) {
+                showResult('timeEntryResult', 'Clock in successful!', 'success');
+            } else {
+                showResult('timeEntryResult', `Clock in failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function startBreak() {
+            const employeeId = parseInt(document.getElementById('employeeId').value);
+
+            const result = await apiCall('/api/station/break-start', 'POST', { employeeId });
+            
+            if (result.success) {
+                showResult('timeEntryResult', 'Break started successfully!', 'success');
+            } else {
+                showResult('timeEntryResult', `Start break failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function endBreak() {
+            const employeeId = parseInt(document.getElementById('employeeId').value);
+
+            const result = await apiCall('/api/station/break-end', 'POST', { employeeId });
+            
+            if (result.success) {
+                showResult('timeEntryResult', 'Break ended successfully!', 'success');
+            } else {
+                showResult('timeEntryResult', `End break failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function clockOut() {
+            const employeeId = parseInt(document.getElementById('employeeId').value);
+
+            const result = await apiCall('/api/station/clock-out', 'POST', { 
+                employeeId, 
+                clockOutMethod: 'pin' 
+            });
+            
+            if (result.success) {
+                showResult('timeEntryResult', 'Clock out successful!', 'success');
+            } else {
+                showResult('timeEntryResult', `Clock out failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function getCurrentEntry() {
+            const employeeId = document.getElementById('employeeId').value;
+
+            const result = await apiCall(`/api/station/current-entry/${employeeId}`);
+            
+            if (result.success) {
+                const entry = result.data;
+                const statusText = `Status: ${entry.status}, Clock In: ${new Date(entry.clockIn).toLocaleString()}`;
+                showResult('timeEntryResult', `Current entry: ${statusText}`, 'info');
+            } else {
+                showResult('timeEntryResult', `Get current entry failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        async function getEmployees() {
+            const workplaceId = document.getElementById('workplaceId').value;
+
+            const result = await apiCall(`/api/employees?workplaceId=${workplaceId}`);
+            
+            if (result.success) {
+                const count = result.data.length;
+                showResult('employeesResult', `Found ${count} employees in workplace`, 'success');
+            } else {
+                showResult('employeesResult', `Get employees failed: ${result.data?.error || result.error}`, 'error');
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('responseLog').value = '';
+        }
+
+        // Initialize
+        log('Station API Test Interface loaded');
+    </script>
+</body>
+</html>

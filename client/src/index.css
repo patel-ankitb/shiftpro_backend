@@ -1,0 +1,381 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(210, 9%, 20%);
+  --muted: hsl(210, 4%, 95%);
+  --muted-foreground: hsl(210, 5%, 45%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(210, 9%, 20%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(210, 9%, 20%);
+  --border: hsl(210, 13%, 88%);
+  --input: hsl(210, 13%, 88%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(142, 70%, 45%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(32, 95%, 51%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --ring: hsl(207, 90%, 54%);
+  --radius: 0.75rem;
+
+  /* Custom ShiftPro colors */
+  --primary-dark: hsl(213, 100%, 38%);
+  --success: hsl(142, 76%, 36%);
+  --info: hsl(207, 90%, 54%);
+  --warning: hsl(32, 95%, 51%);
+  --error: hsl(0, 72%, 51%);
+  --neutral-bg: hsl(210, 4%, 98%);
+  --text-primary: hsl(210, 9%, 20%);
+  --border-light: hsl(210, 13%, 88%);
+  --chart-1: hsl(207, 90%, 54%);
+  --chart-2: hsl(142, 70%, 45%);
+  --chart-3: hsl(32, 95%, 51%);
+  --chart-4: hsl(280, 65%, 60%);
+  --chart-5: hsl(340, 75%, 55%);
+  
+  /* Sidebar specific colors for light mode */
+  --sidebar-background: hsl(0, 0%, 100%);
+  --sidebar-foreground: hsl(210, 9%, 20%);
+  --sidebar-primary: hsl(207, 90%, 54%);
+  --sidebar-primary-foreground: hsl(211, 100%, 99%);
+  --sidebar-accent: hsl(210, 4%, 95%);
+  --sidebar-accent-foreground: hsl(210, 9%, 20%);
+  --sidebar-border: hsl(210, 13%, 88%);
+  --sidebar-ring: hsl(207, 90%, 54%);
+}
+
+.dark {
+  --background: hsl(224, 71%, 4%);
+  --foreground: hsl(213, 31%, 91%);
+  --muted: hsl(223, 47%, 11%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --popover: hsl(224, 71%, 4%);
+  --popover-foreground: hsl(213, 31%, 91%);
+  --card: hsl(224, 71%, 4%);
+  --card-foreground: hsl(213, 31%, 91%);
+  --border: hsl(216, 34%, 17%);
+  --input: hsl(216, 34%, 17%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(142, 70%, 45%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(32, 95%, 51%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --ring: hsl(207, 90%, 54%);
+  --primary-dark: hsl(213, 100%, 38%);
+  --success: hsl(142, 76%, 36%);
+  --info: hsl(207, 90%, 54%);
+  --warning: hsl(32, 95%, 51%);
+  --error: hsl(0, 72%, 51%);
+  --neutral-bg: hsl(224, 71%, 4%);
+  --text-primary: hsl(213, 31%, 91%);
+  --border-light: hsl(216, 34%, 17%);
+  
+  /* Sidebar specific colors for dark mode */
+  --sidebar-background: hsl(224, 71%, 4%);
+  --sidebar-foreground: hsl(213, 31%, 91%);
+  --sidebar-primary: hsl(207, 90%, 54%);
+  --sidebar-primary-foreground: hsl(211, 100%, 99%);
+  --sidebar-accent: hsl(223, 47%, 11%);
+  --sidebar-accent-foreground: hsl(213, 31%, 91%);
+  --sidebar-border: hsl(216, 34%, 17%);
+  --sidebar-ring: hsl(207, 90%, 54%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+}
+
+@layer components {
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 120px repeat(7, 1fr);
+    gap: 1px;
+    background: hsl(var(--border));
+  }
+  
+  .schedule-cell {
+    background: hsl(var(--background));
+    min-height: 60px;
+    position: relative;
+    border-right: 1px solid hsl(var(--border));
+  }
+  
+  .schedule-cell:last-child {
+    border-right: none;
+  }
+  
+  .shift-block {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: grab;
+    transition: all 0.2s ease;
+    min-height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .shift-block:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  
+  .dark .shift-block:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+  
+  .shift-block:active {
+    cursor: grabbing;
+  }
+  
+  .shift-morning { 
+    background: hsl(207, 90%, 95%); 
+    color: hsl(207, 90%, 54%); 
+    border-left: 3px solid hsl(207, 90%, 54%); 
+  }
+  
+  .dark .shift-morning { 
+    background: hsl(207, 90%, 10%); 
+    color: hsl(207, 90%, 70%); 
+    border-left: 3px solid hsl(207, 90%, 54%); 
+  }
+  
+  .shift-afternoon { 
+    background: hsl(280, 65%, 95%); 
+    color: hsl(280, 65%, 60%); 
+    border-left: 3px solid hsl(280, 65%, 60%); 
+  }
+  
+  .dark .shift-afternoon { 
+    background: hsl(280, 65%, 10%); 
+    color: hsl(280, 65%, 80%); 
+    border-left: 3px solid hsl(280, 65%, 60%); 
+  }
+  
+  .shift-evening { 
+    background: hsl(32, 95%, 95%); 
+    color: hsl(32, 95%, 51%); 
+    border-left: 3px solid hsl(32, 95%, 51%); 
+  }
+  
+  .dark .shift-evening { 
+    background: hsl(32, 95%, 10%); 
+    color: hsl(32, 95%, 70%); 
+    border-left: 3px solid hsl(32, 95%, 51%); 
+  }
+  
+  .shift-night { 
+    background: hsl(210, 4%, 95%); 
+    color: hsl(210, 9%, 45%); 
+    border-left: 3px solid hsl(210, 9%, 45%); 
+  }
+  
+  .dark .shift-night { 
+    background: hsl(210, 4%, 10%); 
+    color: hsl(210, 9%, 75%); 
+    border-left: 3px solid hsl(210, 9%, 45%); 
+  }
+  
+  /* Public Holiday Styles */
+  .holiday-cell {
+    position: relative;
+  }
+
+  .holiday-cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .holiday-national {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+    border: 2px solid rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .holiday-state {
+    background-color: rgba(34, 197, 94, 0.1) !important;
+    border: 2px solid rgba(34, 197, 94, 0.3) !important;
+  }
+
+  .holiday-local {
+    background-color: rgba(249, 115, 22, 0.1) !important;
+    border: 2px solid rgba(249, 115, 22, 0.3) !important;
+  }
+
+  .holiday-workplace {
+    background-color: rgba(147, 51, 234, 0.1) !important;
+    border: 2px solid rgba(147, 51, 234, 0.3) !important;
+  }
+
+  .holiday-general {
+    background-color: rgba(107, 114, 128, 0.1) !important;
+    border: 2px solid rgba(107, 114, 128, 0.3) !important;
+  }
+
+  .holiday-indicator {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    z-index: 10;
+  }
+
+  .holiday-indicator.national {
+    background-color: #3b82f6;
+  }
+
+  .holiday-indicator.state {
+    background-color: #22c55e;
+  }
+
+  .holiday-indicator.local {
+    background-color: #f97316;
+  }
+
+  .holiday-indicator.workplace {
+    background-color: #9333ea;
+  }
+
+  .holiday-indicator.general {
+    background-color: #6b7280;
+  }
+
+  .holiday-tooltip {
+    @apply bg-gray-900 text-white text-xs rounded-md px-2 py-1 shadow-lg z-50;
+  }
+
+  .mobile-schedule-card {
+    background: var(--background);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  
+  .dark .mobile-schedule-card {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+}
+
+@layer utilities {
+  .text-primary-custom {
+    color: var(--text-primary);
+  }
+  
+  .bg-neutral-custom {
+    background-color: var(--neutral-bg);
+  }
+  
+  .border-light-custom {
+    border-color: var(--border-light);
+  }
+  
+  .text-success {
+    color: var(--success);
+  }
+  
+  .text-warning {
+    color: var(--warning);
+  }
+  
+  .text-error {
+    color: var(--error);
+  }
+  
+  .bg-success {
+    background-color: var(--success);
+  }
+  
+  .bg-warning {
+    background-color: var(--warning);
+  }
+  
+  .bg-error {
+    background-color: var(--error);
+  }
+}
+
+* {
+  scrollbar-width: thin; /* For Firefox */
+  scrollbar-color: rgba(100,100,100,0) rgba(0,0,0,0); /* hidden by default */
+}
+
+/* Chrome, Edge, Safari */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(100,100,100,0); /* hidden by default */
+  border-radius: 10px;
+  transition: background-color 0.3s, opacity 0.3s;
+  opacity: 0;
+}
+
+/* Show scrollbar when hovering the element */
+*:hover {
+  scrollbar-color: rgba(100,100,100,0.5) rgba(0,0,0,0); /* For Firefox */
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(100,100,100,0.5);
+  opacity: 1;
+}
+
+/* Optional: darker on thumb hover */
+*:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100,100,100,0.8);
+}
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .schedule-grid {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-schedule {
+    display: none;
+  }
+}
+  
+/* ========= PRINT ONLY MODE ========= */
+.print-only {
+  display: none;
+}
+

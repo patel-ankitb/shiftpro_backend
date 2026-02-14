@@ -1,0 +1,3 @@
+
+docker build -t viralvariance/sft-bkd:1.0.5 .
+docker push viralvariance/sft-bkd:1.0.5

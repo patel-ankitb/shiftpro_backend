@@ -1,0 +1,111 @@
+🔹 Layout & Visual Design
+
+Card-based employee rows
+
+Instead of a flat grid, display each employee in a subtle card with soft shadows & rounded corners.
+
+Makes the UI modular and reduces the “spreadsheet-like” feel.
+
+Compact vs. Expanded View
+
+Allow switching between Compact Mode (like now, grid view) and Expanded Mode (each employee row collapsible with more details: total hours, overtime, approval status).
+
+Sticky Header & Employee Column
+
+Keep the top date row and left employee column sticky when scrolling horizontally/vertically.
+
+Color Coding
+
+Use soft status tags:
+
+✅ Approved (green)
+
+⏳ Pending (yellow)
+
+❌ Missing entry (red)
+
+Replace heavy borders with lighter subtle separators.
+
+🔹 Editing Experience
+
+Inline Editing Upgrade
+
+When clicking a cell, open a modern inline popover with:
+
+Time pickers (sliders/dials instead of dropdowns)
+
+Break presets (15m, 30m, 1h buttons)
+
+Quick actions (✔ Save, ❌ Cancel, ↺ Reset)
+
+Bulk Edit Improvements
+
+Add a floating action bar when multiple entries are selected (Approve, Reject, Edit Breaks, Delete).
+
+Quick Actions on Hover
+
+Show small icons when hovering over a time entry:
+
+✏ Edit
+
+🗑 Delete
+
+📝 Comment
+
+Keeps UI clean but improves usability.
+
+🔹 Analytics & Insights
+
+Employee Summary Sidebar
+
+On selecting an employee, show a right-side summary panel with:
+
+Total worked hours
+
+Scheduled vs. Actual hours
+
+Overtime
+
+Pay calculation preview
+
+Weekly/Monthly Totals Row
+
+Add totals below each column (day) and at the end of each employee row.
+
+🔹 Modern Styling
+
+Typography
+
+Use a modern font (e.g., Inter, IBM Plex Sans).
+
+Slightly larger headers with stronger contrast.
+
+Icons
+
+Replace old-style icons with Lucide/Feather outline icons (cleaner, lightweight).
+
+Spacing
+
+More white space and padding between rows & columns to avoid clutter.
+
+Dark Mode
+
+Provide a dark mode toggle – expected in modern SaaS dashboards.
+
+🔹 Extra Enhancements
+
+Search & Filter Toolbar
+
+Filter employees by department, role, approval status, etc.
+
+Search bar at the top-right of the Timesheets page.
+
+Approval Workflow UI
+
+Add Approve/Reject toggle switch directly on each cell.
+
+Or allow a manager to approve an entire week for an employee with one click.
+
+Mobile Responsiveness
+
+On mobile, collapse into accordion per employee with scrollable date chips.

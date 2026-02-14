@@ -1,0 +1,1 @@
+ALTER TABLE "payroll_records" ADD COLUMN "holiday_hours" real DEFAULT 0 NOT NULL;

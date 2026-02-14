@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "ShiftPro Station",
+    "slug": "shiftpro-station",
+    "version": "1.0.3",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shiftpro.station",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "This app uses Face ID for secure employee authentication",
+        "NSCameraUsageDescription": "This app uses the camera for Face ID authentication",
+        "NSLocalNetworkUsageDescription": "This app needs to connect to your local network to communicate with the ShiftPro server",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.shiftpro.station",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "USE_FINGERPRINT",
+        "USE_BIOMETRIC",
+        "CAMERA",
+        "INTERNET"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4d749863-d070-4250-9db9-399d7139a8c7"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font",
+      "expo-asset",
+      "expo-web-browser"
+    ],
+    "scheme": "shiftpro-station"
+  }
+}

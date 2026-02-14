@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chargebee Test Interface</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin: 20px 0; padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; }
+        pre { white-space: pre-wrap; word-break: break-word; }
+    </style>
+</head>
+<body>
+    <h1>Chargebee API Test Interface</h1>
+    
+    <div>
+        <button onclick="checkStatus()">Check Chargebee Status</button>
+        <button onclick="cleanupChargebee()">Cleanup Chargebee</button>
+        <button onclick="reconfigureChargebee()">Full Reconfigure</button>
+        <button onclick="initializeChargebee()">Initialize Chargebee</button>
+    </div>
+    
+    <div id="result" class="result">
+        <h3>Results will appear here...</h3>
+    </div>
+
+    <script>
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<h3>Processing...</h3>';
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'User-Id': '111'
+                    }
+                };
+                
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(endpoint, options);
+                const result = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <h3>Response (${response.status}):</h3>
+                    <pre>${JSON.stringify(result, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h3>Error:</h3>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        function checkStatus() {
+            apiCall('/api/billing/chargebee-status');
+        }
+        
+        function cleanupChargebee() {
+            if (confirm('Are you sure you want to clean up all Chargebee data? This will delete all customers, subscriptions, and plans.')) {
+                apiCall('/api/billing/cleanup-chargebee', 'POST', {});
+            }
+        }
+        
+        function reconfigureChargebee() {
+            if (confirm('This will clean up and reconfigure Chargebee with API v2.0. Continue?')) {
+                apiCall('/api/billing/reconfigure-chargebee', 'POST', {});
+            }
+        }
+        
+        function initializeChargebee() {
+            apiCall('/api/billing/initialize-chargebee', 'POST', {});
+        }
+    </script>
+</body>
+</html>

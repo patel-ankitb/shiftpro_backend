@@ -1,0 +1,1 @@
+ALTER TABLE "payroll_exception_breakdown" ADD COLUMN "is_deleted" boolean DEFAULT false NOT NULL;

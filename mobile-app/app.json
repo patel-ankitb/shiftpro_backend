@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "ShiftPro Mobile",
+    "slug": "shiftpro-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shiftpro.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera for face recognition during clock-in/out",
+        "NSFaceIDUsageDescription": "This app uses Face ID for secure authentication"
+      }
+    },
+    "android": {
+      "package": "com.shiftpro.mobile",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "USE_FINGERPRINT",
+        "USE_BIOMETRIC"
+      ]
+    },
+    "web": {},
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow ShiftPro to access your camera for face recognition during time tracking."
+        }
+      ]
+    ]
+  }
+}

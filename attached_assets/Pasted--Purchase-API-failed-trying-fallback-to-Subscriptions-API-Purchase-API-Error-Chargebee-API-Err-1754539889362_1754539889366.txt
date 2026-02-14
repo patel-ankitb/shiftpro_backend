@@ -1,0 +1,32 @@
+⚠️  Purchase API failed, trying fallback to Subscriptions API
+Purchase API Error: Chargebee API Error: 400 - {"message":"This API operation is not enabled for this site. Please contact support@chargebee.com to get this enabled","api_error_code":"configuration_incompatible","error_code":"api_restricted","error_msg":"This API operation is not enabled for this site. Please contact support@chargebee.com to get this enabled","http_status_code":400}
+🔄 Falling back to traditional Subscriptions API...
+Creating subscription via Subscriptions API with data: {
+  customer_id: 'customer_87_1754539738830',
+  plan_id: 'shiftpro-starter-aud-yearly',
+  trial_end: 1755749339,
+  auto_collection: 'on'
+}
+❌ Both Purchase API and Subscriptions API failed
+Fallback error: Chargebee API Error: 400 - {"message":"The API endpoint is incompatible with the product catalog version. You are calling product catalog 1.0 API endpoint but you are using product catalog 2.0","api_error_code":"configuration_incompatible","error_code":"pc2_to_pc1_error","error_msg":"The API endpoint is incompatible with the product catalog version. You are calling product catalog 1.0 API endpoint but you are using product catalog 2.0","http_status_code":400}
+📋 Chargebee configuration issue detected:
+   - Purchase API not enabled (Product Catalog 2.0 limitation)
+   - Traditional Subscriptions API also failed
+   - Creating local subscription record for testing purposes
+⚠️  Created mock subscription due to Chargebee API limitations
+Creating subscription with data: {
+  "workplaceId": 87,
+  "planId": 2,
+  "planName": "Starter",
+  "chargebeeSubscriptionId": "mock_sub_87_1754539739472",
+  "chargebeeCustomerId": "customer_87_1754539738830",
+  "status": "trial",
+  "trialEnd": "2025-08-21T04:08:59.472Z",
+  "currentTermStart": "2025-08-07T04:08:59.472Z",
+  "currentTermEnd": "2025-09-07T04:08:59.472Z",
+  "billingCycle": "monthly",
+  "unitPrice": "25",
+  "currency": "AUD",
+  "employeeLimit": 20,
+  "locationLimit": 1
+}

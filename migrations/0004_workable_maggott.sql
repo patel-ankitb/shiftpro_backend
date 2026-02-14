@@ -1,0 +1,1 @@
+ALTER TABLE "payroll_exception_breakdown" ALTER COLUMN "exception_id" DROP NOT NULL;
